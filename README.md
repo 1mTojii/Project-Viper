@@ -1,4 +1,7 @@
 # Project-Viper
+
+> **Update:** I have since moved Viper's base model from WhiteRabbitNeo-7B to Dolphin3, because WhiteRabbitNeo kept struggling to follow instructions. Parts of this README still describe the first version, I am updating it as I go.
+
 This is my first big project. I dual booted my laptop with windows and kali linux. The Kali is focused with 100% anonymity and security from outside attacks. The biggest project here is the local AI i am working on from this Kali, Project Viper. This Ai assistant is focused on pentesting and data management
 
 Viper is in the Alpha - Beta at phase at the moment i am still in the process developing the tool. Its pretty trash at the moment check up on this project in a couple of months.
@@ -37,18 +40,18 @@ curl -fsSL https://ollama.com/install.sh | sh
 # Pull the base model
 ollama pull captainkyd/whiterabbitneo7b
 
-# Build Viper from the Modelfile in this repo
+# Build Viper from your own Modelfile (mine is not uploaded yet)
 ollama create viper -f ./Modelfile
 
 # Feed it data
 
-# Make sure it does not go rouge like mine did and start nmaping the entire home wifi :)
+# Make sure it does not go rogue like mine did and start nmaping the entire home wifi :)
 
 # Run it
 ollama run viper
 ```
 
-The `Modelfile` in this repo has the full system prompt, chat template, and stop tokens. Copy it as-is or tweak the SYSTEM block to change the personality.
+The `Modelfile` is not uploaded to this repo yet. When it is, it will hold the full system prompt, chat template, and stop tokens, so for now the `ollama create` line above only shows the shape of the setup.
 
 ## AI disclosure
 
