@@ -2,7 +2,7 @@
 
 > **Update:** I have since moved Viper's base model from WhiteRabbitNeo-7B to Dolphin3, because WhiteRabbitNeo kept struggling to follow instructions. Parts of this README still describe the first version, I am updating it as I go.
 
-This is my first big project. I dual booted my laptop with windows and kali linux. The Kali is focused with 100% anonymity and security from outside attacks. The biggest project here is the local AI i am working on from this Kali, Project Viper. This Ai assistant is focused on pentesting and data management
+This is my first big project. I dual booted my laptop with windows and kali linux. The Kali side is hardened for privacy and security against outside attacks. The biggest project here is the local AI i am working on from this Kali, Project Viper. This Ai assistant is focused on pentesting and data management
 
 Viper is in the Alpha - Beta phase at the moment, I am still in the process of developing the tool. It's pretty trash at the moment, check up on this project in a couple of months.
 
@@ -29,6 +29,7 @@ WhiteRabbitNeo is purpose-built for offensive/defensive security work. It doesn'
 - **VPN**: ProtonVPN (CLI, WireGuard)
 - **Planned**: AnythingLLM for RAG + web search agent skills
 - **Planned**: Kill switch
+
 ## Setup
 
 Rough version - full step-by-step is still getting cleaned up as I go:
@@ -62,9 +63,6 @@ I used Claude to help me debug this, figuring why my first few Modelfiles kept b
 This project is built on WhiteRabbitNeo, which ships under a permissive license **plus a Usage Restrictions Extension** no military use, no harming minors, no disinformation, no discrimination, no PII misuse, etc. Since this repo's Modelfile is a derivative of that model, those same restrictions apply here too. Full terms: see WhiteRabbitNeo's model card on Hugging Face.
 
 Practically: this is a personal learning tool for CTFs, HTB boxes, and my own lab environment. Point it at systems you own or have explicit permission to test. Same rules as any pentest tool, nmap, Metasploit, whatever, legality is about what you point it at, not the tool itself.
-
-## What's actually in here
-
 
 ## Status
 
