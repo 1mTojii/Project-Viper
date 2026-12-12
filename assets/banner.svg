@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-label="Project-Viper - local pentest llm // kali // ollama">
+  <defs>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#ffffff" opacity="0.025"/></pattern>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#00f0ff" stroke-opacity="0.06" stroke-width="1"/></pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff2e88"/><stop offset="1" stop-color="#00f0ff"/></linearGradient>
+    <style>
+      .mono { font-family: 'Fira Code', 'JetBrains Mono', Consolas, 'Courier New', monospace; }
+      .title { font-size: 84px; font-weight: 700; letter-spacing: 3px; }
+      .hud { font-size: 14px; letter-spacing: 2px; fill: #8a8fa3; }
+      .sub { font-size: 18px; letter-spacing: 3px; fill: #e8e8f0; }
+      .g1 { animation: g1 3.6s infinite steps(1); }
+      .g2 { animation: g2 3.6s infinite steps(1); }
+      .blink { animation: blink 1.1s infinite steps(1); }
+      .sweep { animation: sweep 6s infinite linear; }
+      @keyframes g1 { 0%, 88%, 100% { transform: translate(-3px, 0); } 90% { transform: translate(-12px, 2px); } 92% { transform: translate(7px, -2px); } 94% { transform: translate(-5px, 1px); } }
+      @keyframes g2 { 0%, 88%, 100% { transform: translate(3px, 0); } 90% { transform: translate(10px, -2px); } 92% { transform: translate(-8px, 2px); } 94% { transform: translate(4px, -1px); } }
+      @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+      @keyframes sweep { 0% { transform: translateY(-30px); } 100% { transform: translateY(270px); } }
+    </style>
+  </defs>
+  <rect width="1200" height="240" fill="#0a0a12"/>
+  <rect width="1200" height="240" fill="url(#grid)"/>
+  <g fill="none" stroke="#ff2e88" stroke-width="3">
+    <path d="M24 56V24H56"/><path d="M1144 24H1176V56"/><path d="M24 184V216H56"/><path d="M1144 216H1176V184"/>
+  </g>
+  <text class="mono hud" x="76" y="50">NODE://1mTojii/<tspan fill="#ff2e88">Project-Viper</tspan></text>
+  <text class="mono hud" x="1124" y="50" text-anchor="end">MODE: <tspan fill="#ff2e88">ASSIST</tspan></text>
+  <g class="mono title" text-anchor="middle">
+    <text class="g1" x="600" y="132" fill="#ff2e88" opacity="0.85">Project-Viper</text>
+    <text class="g2" x="600" y="132" fill="#00f0ff" opacity="0.85">Project-Viper</text>
+    <text x="600" y="132" fill="#f4f4fa">Project-Viper</text>
+  </g>
+  <rect x="360" y="152" width="480" height="3" fill="url(#fade)"/>
+  <text class="mono sub" x="600" y="184" text-anchor="middle">LOCAL PENTEST LLM <tspan fill="#ff2e88">//</tspan> KALI <tspan fill="#ff2e88">//</tspan> OLLAMA</text>
+  <text class="mono hud" x="76" y="208"><tspan fill="#00f0ff">&gt;</tspan> early build. offline. my hardware.<tspan class="blink" fill="#ff2e88">_</tspan></text>
+  <rect class="sweep" x="0" y="0" width="1200" height="16" fill="#00f0ff" opacity="0.04"/>
+  <rect width="1200" height="240" fill="url(#scan)"/>
+</svg>

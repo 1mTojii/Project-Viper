@@ -1,76 +1,85 @@
-# Project-Viper
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="Project-Viper - local pentest LLM on Kali with Ollama" />
+</p>
 
-> **Update:** I have since moved Viper's base model from WhiteRabbitNeo-7B to Dolphin3, because WhiteRabbitNeo kept struggling to follow instructions. Parts of this README still describe the first version, I am updating it as I go.
+<p align="center">
+  <img src="https://img.shields.io/badge/status-early_build-0a0a12?style=for-the-badge&labelColor=ff2e88&color=0a0a12" alt="Status: early build" />
+  <img src="https://img.shields.io/badge/Kali_Linux-0a0a12?style=for-the-badge&logo=kalilinux&logoColor=00f0ff" alt="Kali Linux" />
+  <img src="https://img.shields.io/badge/Ollama-0a0a12?style=for-the-badge&logo=ollama&logoColor=ff2e88" alt="Ollama" />
+</p>
 
-This is my first big project. I dual booted my laptop with windows and kali linux. The Kali side is hardened for privacy and security against outside attacks. The biggest project here is the local AI i am working on from this Kali, Project Viper. This Ai assistant is focused on pentesting and data management
+My first big project. I dual-booted my laptop with Windows and Kali Linux, hardened the Kali side, and am building **Viper** on it: a pentest assistant that runs entirely on my own hardware. No cloud, no logging, no internet needed.
 
-Viper is in the Alpha - Beta phase at the moment, I am still in the process of developing the tool. It's pretty trash at the moment, check up on this project in a couple of months.
+The goal is a tool that talks straight about offensive security, and that I can later feed my own CTF and Hack The Box notes so it gets better over time.
 
-I Dual booted my laptop into Windows + Kali, hardened the Kali side LUKS encryption, VPN, the works, and built a locally-run, uncensored pentest LLM on top of it called **Viper**.
+> [!NOTE]
+> Viper is an early build and still rough. I'm a third-year cybersecurity student and this is a learning project, not a production tool.
 
-No refusal wall, no logging, no internet dependency, runs entirely on my own hardware. Built to learn, to have a tool that actually talks to me about offensive security without hedging, and eventually to feed it my own CTF/HTB notes and reference material so it gets smarter over time.
+## `> cat quickfacts.txt`
 
-I'm a third-year Cybersecurity student, this is just a learning project, not a production tool, and definitely not weapons-grade anything. Treat it accordingly.
+| Item | Value |
+|---|---|
+| Machine | Laptop, dual boot: Windows 11 (daily driver, untouched) + Kali Linux on an external SSD |
+| Hardening | LUKS disk encryption, ProtonVPN (WireGuard, CLI) |
+| LLM runtime | [Ollama](https://ollama.com) |
+| Base model | Dolphin3 (moved from WhiteRabbitNeo-7B, see below) |
+| Knowledge (planned) | My own notes, PTES and OWASP docs, MITRE ATT&CK, through [AnythingLLM](https://anythingllm.com) |
+| Planned | Web search skills, a kill switch |
 
-## What's actually in here
+## `> cat devlog.txt`
 
-- **Viper**: a custom Ai agent built on the [WhiteRabbitNeo-7B](https://huggingface.co/WhiteRabbitNeo/WhiteRabbitNeo-7B-v1.5a) LLM, with a custom Modelfile. Personality tweaks, a fixed chat template, the base model's default template didn't set stop tokens properly and would ramble into fake conversations, that took way too long to debug, and a system prompt aimed at keeping answers direct instead of walking through an unnecessary reasoning framework for every message. 
-- In progress RAG setup via [AnythingLLM](https://anythingllm.com) so Viper can reference my own notes, PTES/OWASP docs, and MITRE ATT&CK data, Half of wikipedia instead of just guessing.
+- **The first base model kept rambling.** WhiteRabbitNeo-7B's default chat template didn't set stop tokens properly, so it kept writing fake conversations with itself. I fixed it with a custom chat template and stop tokens in the Modelfile. That took far too long to debug.
+- **Newlines matter in Modelfiles.** Several early Modelfiles broke because of them.
+- **It invented tools.** At one point it confidently described a toolkit that doesn't exist. That's why grounding it in real reference material (RAG) is the next step.
+- **Switched to Dolphin3.** WhiteRabbitNeo kept struggling to follow instructions, so I moved the base model. Parts of the setup below still show the first version.
+- **The system prompt keeps answers direct**, instead of walking through a long reasoning framework for every message.
 
-## Why "uncensored"
+## `> setup`
 
-WhiteRabbitNeo is purpose-built for offensive/defensive security work. It doesn't hit you with a refusal wall for legitimate pentest questions the way general-purpose assistants sometimes do. This matters for actually learning the material, not for doing anything shady. See the Responsible Use section below, I'm not trying to dodge that conversation.
-
-## Tech stack
-
-- **OS**: Kali Linux (dual boot, external SSD), Windows 11 (main daily driver, untouched)
-- **LLM runtime**: [Ollama](https://ollama.com)
-- **Base model**: WhiteRabbitNeo-7B-v1.5a
-- **VPN**: ProtonVPN (CLI, WireGuard)
-- **Planned**: AnythingLLM for RAG + web search agent skills
-- **Planned**: Kill switch
-
-## Setup
-
-Rough version - full step-by-step is still getting cleaned up as I go:
+Rough version. The full step-by-step is still being cleaned up.
 
 ```bash
 # Install Ollama
 curl -fsSL https://ollama.com/install.sh | sh
 
-# Pull the base model
+# Pull a base model (first version shown)
 ollama pull captainkyd/whiterabbitneo7b
 
-# Build Viper from your own Modelfile (mine is not uploaded yet)
+# Build Viper from a Modelfile (mine is not uploaded yet)
 ollama create viper -f ./Modelfile
-
-# Feed it data
-
-# Make sure it does not go rogue like mine did and start nmaping the entire home wifi :)
 
 # Run it
 ollama run viper
 ```
 
-The `Modelfile` is not uploaded to this repo yet. When it is, it will hold the full system prompt, chat template, and stop tokens, so for now the `ollama create` line above only shows the shape of the setup.
+The `Modelfile` isn't in this repo yet. When it is, it will hold the full system prompt, chat template and stop tokens.
 
-## AI disclosure
+## `> why --uncensored`
 
-I used Claude to help me debug this, figuring why my first few Modelfiles kept breaking (turns out newlines matter and I fumbled that more times than I'd like to admit), and general "why is this thing hallucinating a fake toolkit that doesn't exist" troubleshooting. I understand what every piece here does and why, this isn't a copy-paste project, but I'm not going to pretend I one-shotted the Modelfile syntax on the first try either. Full transparency, no shame in it.
+General-purpose assistants sometimes refuse legitimate pentest questions. Security-focused models like WhiteRabbitNeo are built for offensive and defensive security work, which matters for actually learning the material. It's not about doing anything shady; see responsible use below.
 
-## Responsible use
+## `> cat responsible_use.txt`
 
-This project is built on WhiteRabbitNeo, which ships under a permissive license **plus a Usage Restrictions Extension** no military use, no harming minors, no disinformation, no discrimination, no PII misuse, etc. Since this repo's Modelfile is a derivative of that model, those same restrictions apply here too. Full terms: see WhiteRabbitNeo's model card on Hugging Face.
+This is a personal learning tool for CTFs, Hack The Box machines and my own lab. Point it, and anything it suggests, only at systems you own or have explicit permission to test. Like nmap or Metasploit, what makes it legal is the target, not the tool.
 
-Practically: this is a personal learning tool for CTFs, HTB boxes, and my own lab environment. Point it at systems you own or have explicit permission to test. Same rules as any pentest tool, nmap, Metasploit, whatever, legality is about what you point it at, not the tool itself.
+The first version is built on WhiteRabbitNeo, which ships under a permissive license **plus a Usage Restrictions Extension** (no military use, no harming minors, no disinformation, no discrimination, no misuse of personal data, and more). A Modelfile derived from it carries the same restrictions. Full terms are on WhiteRabbitNeo's model card on Hugging Face.
 
-## Status
+## `> cat ai_disclosure.txt`
 
-Actively being built. Dual boot. Viper running and behaving (mostly). RAG/knowledge feeding and a lot more - in progress. Might eventually move the LLM work to my heavier pc once Im fed up with how slow this process is.
+I used Claude to help debug this: why my first Modelfiles kept breaking, and why the model kept hallucinating. I understand what every piece does and why. It's not a copy-paste project, but I didn't get the Modelfile syntax right on the first try either.
+
+## `> status`
+
+Dual boot done. Viper runs and mostly behaves. Feeding it knowledge (RAG) is in progress. I might move the LLM work to my more powerful PC once the laptop gets too slow.
 
 ## Credits
 
-- [WhiteRabbitNeo](https://huggingface.co/WhiteRabbitNeo) / Kindo.ai - base model
-- [Ollama](https://ollama.com) - local LLM runtime
-- [ProtonVPN](https://protonvpn.com) - VPN
-- [AnythingLLM](https://anythingllm.com) - RAG layer (planned)
+- [WhiteRabbitNeo](https://huggingface.co/WhiteRabbitNeo) / Kindo.ai: first base model
+- [Dolphin3](https://ollama.com/library/dolphin3): current base model
+- [Ollama](https://ollama.com): local LLM runtime
+- [ProtonVPN](https://protonvpn.com): VPN
+- [AnythingLLM](https://anythingllm.com): RAG layer (planned)
+
+---
+
+<sub><code>// part of <a href="https://github.com/1mTojii">1mTojii</a>'s lab.</code></sub>
