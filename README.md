@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="Project-Viper - local pentest LLM on Kali with Ollama" />
+  <img src="assets/banner.svg" width="100%" alt="Project-Viper, local pentest LLM on Kali with Ollama" />
 </p>
 
 <p align="center">
@@ -56,7 +56,7 @@ The `Modelfile` isn't in this repo yet. When it is, it will hold the full system
 
 ## `> why --uncensored`
 
-General-purpose assistants sometimes refuse legitimate pentest questions. Security-focused models like WhiteRabbitNeo are built for offensive and defensive security work, which matters for actually learning the material. It's not about doing anything shady; see responsible use below.
+General-purpose assistants sometimes refuse legitimate pentest questions. Security-focused models like WhiteRabbitNeo are built for offensive and defensive security work, which matters for actually learning the material. It's not about doing anything shady. See responsible use below.
 
 ## `> cat responsible_use.txt`
 
